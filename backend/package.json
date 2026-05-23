@@ -1,0 +1,17 @@
+{
+  "name": "food-ordering-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Microservices backend — gateway + menu, auth, order, contact",
+  "scripts": {
+    "install:services": "npm install --prefix services/gateway && npm install --prefix services/menu-service && npm install --prefix services/auth-service && npm install --prefix services/order-service && npm install --prefix services/contact-service",
+    "dev": "concurrently -n menu,auth,order,contact,gateway -c green,yellow,magenta,cyan,blue \"npm run dev --prefix services/menu-service\" \"npm run dev --prefix services/auth-service\" \"npm run dev --prefix services/order-service\" \"npm run dev --prefix services/contact-service\" \"npm run dev --prefix services/gateway\"",
+    "start": "npm run dev",
+    "seed": "node services/menu-service/seed.js",
+    "sync-images": "node services/menu-service/seed.js",
+    "legacy": "node server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
